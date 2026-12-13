@@ -233,6 +233,7 @@ html[dir="rtl"] .vision-text{font-family:"Tajawal",var(--display);line-height:1.
 .tile img{width:100%;height:100%;object-fit:cover;aspect-ratio:1/1;transition:transform .6s var(--ease)}
 .tile:nth-child(3n+1) img{aspect-ratio:4/5}
 .tile:nth-child(4n+2) img{aspect-ratio:5/4}
+.tile.tile-post img{aspect-ratio:auto;height:auto}
 .tile:hover img{transform:scale(1.05)}
 .tile-cap{
   position:absolute;inset-inline:0;bottom:0;padding:36px 14px 13px;
