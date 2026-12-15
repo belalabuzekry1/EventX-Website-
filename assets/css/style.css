@@ -311,9 +311,9 @@ html[dir="rtl"] .video-title{font-family:"Tajawal",var(--display);line-height:1.
 .sector p{font-size:.92rem;color:#4C4863}
 
 /* team */
-.team{display:grid;gap:14px;grid-template-columns:1fr}
-@media (min-width:640px){.team{grid-template-columns:repeat(2,1fr)}}
-@media (min-width:980px){.team{grid-template-columns:repeat(4,1fr)}}
+.team{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(158px,1fr))}
+@media (min-width:640px){.team{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}}
+.team .team-card{max-width:320px}
 .team-card{
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
   padding:34px 20px;border-radius:var(--radius);text-align:center;background:var(--white);border:1px solid var(--line);
@@ -424,3 +424,38 @@ html[dir="rtl"] .case-tag{letter-spacing:0;text-transform:none;font-size:.95rem}
 .case-shot{margin:0;border-radius:14px;overflow:hidden;border:1px solid var(--line-dark);background:var(--ink-2)}
 .case-shot img{width:100%;height:100%;aspect-ratio:1/1;object-fit:cover;transition:transform .6s var(--ease)}
 .case-shot:hover img{transform:scale(1.04)}
+
+/* team: founder on top, then one group per position */
+.team-founder{margin-bottom:clamp(26px,3.4vw,40px)}
+.team-card--founder{max-width:430px;margin:0 auto;padding:clamp(30px,4vw,42px) 24px;background:var(--ink);border-color:var(--ink)}
+.team-card--founder .team-name{color:#fff;font-size:1.12rem}
+.team-card--founder .team-role{color:var(--violet-2)}
+.team-card--founder .team-avatar{width:104px;height:104px;background:rgba(255,255,255,.09);color:#fff;font-size:1.5rem}
+.team-groups{display:grid;gap:clamp(24px,3.2vw,38px)}
+.team-group-title{
+  display:flex;align-items:center;gap:14px;margin:0 0 14px;
+  font-family:var(--display);font-size:.78rem;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--violet);
+}
+.team-group-title::after{content:"";flex:1;height:1px;background:var(--line)}
+html[dir="rtl"] .team-group-title{letter-spacing:0;text-transform:none;font-size:.95rem}
+.team-avatar{font-family:var(--display);font-weight:600;font-size:1.15rem;letter-spacing:.02em}
+.team-avatar.has-photo{padding:0;overflow:hidden;background:var(--ink-2)}
+.team-avatar.has-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.team-name{color:var(--ink);font-weight:600;font-size:1rem}
+.team-role{font-size:.82rem;color:var(--muted);font-weight:600;margin-top:-6px}
+
+/* team photo, founder card */
+.team-card--founder{padding:0;overflow:hidden;gap:0}
+.team-photo{display:block;width:100%;aspect-ratio:1/1;overflow:hidden;background:var(--ink-2)}
+.team-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.team-card--founder .team-name{margin:20px 22px 0;color:#fff;font-size:1.12rem}
+.team-card--founder .team-role{margin:8px 22px 26px;color:var(--violet-2)}
+
+/* team: member card with a square photo on top (founder uses the larger version) */
+.team-card--photo{padding:0;overflow:hidden;gap:0;justify-content:flex-start}
+.team-card--photo .team-photo{width:100%;aspect-ratio:1/1;background:var(--ink-2)}
+.team-card--photo .team-name{margin:13px 14px 17px;color:var(--ink);font-size:.95rem;line-height:1.35}
+
+/* vision image: square source shown whole, no crop, no invented detail */
+.vision-media{aspect-ratio:1/1;max-width:340px;margin-inline:auto}
+.vision-media img{object-fit:contain;height:100%}
