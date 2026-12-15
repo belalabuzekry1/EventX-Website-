@@ -25,6 +25,11 @@
     var md = document.querySelector('meta[name="description"]');
     if (md) md.setAttribute('content', isAr ? DESCS.ar : DESCS.en);
     try { localStorage.setItem('eventx-lang', lang); } catch (e) {}
+    try {
+      var url = new URL(window.location.href);
+      if (isAr) { url.searchParams.set('lang', 'ar'); } else { url.searchParams.delete('lang'); }
+      window.history.replaceState(null, '', url.pathname + url.search + url.hash);
+    } catch (e) {}
     var btn = document.getElementById('langBtn');
     if (btn) btn.setAttribute('aria-label', isAr ? 'Switch to English' : 'التبديل إلى العربية');
   }
